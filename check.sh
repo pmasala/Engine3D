@@ -14,6 +14,7 @@ done
 ./smoke
 node tests/smoke.mjs
 node tests/atmosphere.mjs
+node tests/streams.mjs
 # Each forbidden edge must be rejected on a disposable copy.
 reject(){
   if python3 tests/boundary.py >error 2>&1 || ! grep -q "$1" error; then

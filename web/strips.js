@@ -59,7 +59,10 @@ export function stripCut(gl){
 // A small topology change ahead of an articulated surface shifts its entire
 // index stream. Anchor both the EBO and the vertex origin to the suffix.
 // Reuse is exact, with no collision-prone hash or inter-frame assumptions.
-export function residentActors(gl,vertices,capacity=851968){
+// bindExtra(base) runs with the indexed VAO bound whenever its origin
+// changes. Use byteOffset=base*stride+field for auxiliary vertex buffers.
+// Keep buffer objects stable across updates. Do not bind a different VAO.
+export function residentActors(gl,vertices,capacity=851968,bindExtra=null){
  const vao=gl.createVertexArray(),target=gl.ELEMENT_ARRAY_BUFFER
  gl.bindVertexArray(vao)
  for(let i=0;i<2;i++)gl.enableVertexAttribArray(i)
@@ -78,6 +81,7 @@ export function residentActors(gl,vertices,capacity=851968){
    if(lastBase!==base){
      gl.bindBuffer(gl.ARRAY_BUFFER,vertices)
      for(let i=0;i<2;i++)gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,base*24+i*12)
+     if(bindExtra)bindExtra(base)
      lastBase=base
    }
    count=src.length;offset=capacity-count

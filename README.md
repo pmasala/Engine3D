@@ -1,9 +1,10 @@
-# Engine3D · 0.87
+# Engine3D · 0.88
 
 Biblioteca C++17, JavaScript e GLSL per applicazioni web 3D. Le tre estensioni si possono provare separatamente dall'applicazione ospite.
 
 | Versione | Funzioni |
 |---|---|
+| [Attributi 0.88](web/strips.js) | Flussi di vertici aggiuntivi con la stessa origine degli indici locali, anche quando il numero di vertici cambia |
 | [Atmosphere 0.87](web/atmosphere.js) | Profondità ottica integrata lungo il raggio, proiezione delle nuvole su un piano comune e diffusione della luce |
 | [Motion 0.86](motion/) | Contatti, movimento secondario, espressioni, pelle e fibre, filtro direzionale e camera predittiva |
 | [Studio 0.76](studio/) | Posa, superfici, stabilità e composizione |
